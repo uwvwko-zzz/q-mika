@@ -48,7 +48,7 @@ for pattern in [
 ]:
     for path in root.glob(pattern):
         dst = src / path.relative_to(root)
-        dst.parent.mkdir(exist_ok=True)
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dst)
 for folder, title in [(app, "Mika-Windows-x64"), (src, "Mika-Source")]:
     file = out / (title + ".zip")
