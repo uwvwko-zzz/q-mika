@@ -81,7 +81,7 @@ class Preferences(W.QDialog):
         header.addWidget(avatar)
         title = W.QVBoxLayout()
         title.addWidget(W.QLabel("Mika", objectName="title"))
-        title.addWidget(W.QLabel("星月桌宠   /   v1.3.0", objectName="hint"))
+        title.addWidget(W.QLabel("星月桌宠   /   v1.3.1", objectName="hint"))
         header.addLayout(title)
         header.addStretch()
         outer.addLayout(header)
@@ -142,7 +142,6 @@ class Preferences(W.QDialog):
             ("roam", "自动漫游"),
             ("full", "全屏时隐藏并暂停"),
             ("eco", "省电模式 · 降低刷新频率"),
-            ("bounce", "落地回弹"),
         ]:
             self.flags[key] = W.QCheckBox(label)
             box.addWidget(self.flags[key])
@@ -210,7 +209,7 @@ class Preferences(W.QDialog):
         self.sliders["interval"].setValue(21 if defaults else self.pet.interval)
         for key, flag in self.flags.items():
             flag.setChecked(
-                key in ("auto", "roam", "full", "bounce")
+                key in ("auto", "roam", "full")
                 if defaults
                 else getattr(self.pet, key)
             )

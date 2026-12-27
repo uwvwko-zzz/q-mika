@@ -27,12 +27,13 @@ with tempfile.TemporaryDirectory() as tmp:
                 frame=pet.grab().toImage()
                 assert frame.pixelColor(0,0).alpha()==0,(key,skin)
                 if i==0:assert frame.pixelColor(frame.rect().center()).alpha()>0,(key,skin)
-    for enabled in [True,False]:
-        pet.bounce=enabled
+    for tossed in [True,False]:
         pet.move(100,pet.floor()-5)
         pet.fall()
-        pet.velocity=800
+        pet.toss=tossed
+        pet.velocity=1200
         pet.step_fall(.02)
-        assert (pet.velocity<0 and pet.current=='fall')==enabled
+        assert pet.current == ('dizzy' if tossed else 'land')
+        assert pet.y() == pet.floor() and pet.velocity == 0
     pet.close()
-    print("183 outfit/action pairs, settings and bounce OK")
+    print("183 outfit/action pairs, settings and first-contact landing OK")

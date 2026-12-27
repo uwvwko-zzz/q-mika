@@ -252,7 +252,6 @@ class Pet(W.QWidget):
             self.atlas = wardrobe.load(ROOT, self.skin)
         except ValueError:
             self.skin, self.atlas = "classic", None
-        self.bounce = self.cfg.value("bounce", True, type=bool)
         self.angular_speed = 0
         self.chase_side = 1
         self.auto = self.cfg.value("random", True, type=bool)
@@ -394,7 +393,6 @@ class Pet(W.QWidget):
             else (66 if self.eco else 1000 // FPS)
         )
         self.vx = 0
-        self.rebounds = 0
         self.angular_speed = 0
         self.toss = False
         self.shifted = False
@@ -494,12 +492,6 @@ class Pet(W.QWidget):
         self.frame = int((time.monotonic() - self.start) * FPS) % len(self.data["fall"])
         self.update()
         if self.py >= floor:
-            if self.bounce and self.velocity > 430 and self.rebounds < 2:
-                self.rebounds += 1
-                self.py = floor
-                self.velocity = -min(480, self.velocity * (0.39 if self.toss else 0.27))
-                self.vx *= 0.67
-                return True
             self.play("dizzy" if self.toss else "land")
             self.save()
         return True
@@ -837,7 +829,6 @@ class Pet(W.QWidget):
         self.cfg.setValue("random", self.auto)
         self.cfg.setValue("roam", self.roam)
         self.cfg.setValue("skin", self.skin)
-        self.cfg.setValue("bounce", self.bounce)
         for key in ("full", "eco", "interval"):
             self.cfg.setValue(key, getattr(self, key))
         self.cfg.sync()

@@ -3,7 +3,7 @@ import shutil, zipfile, hashlib
 
 root = Path(__file__).resolve().parent
 app = root / "dist/Mika"
-out = root / "release" / "v1.3.0"
+out = root / "release" / "v1.3.1"
 out.mkdir(exist_ok=True)
 site = root / ".pack/Lib/site-packages"
 notices = app / "notices"
