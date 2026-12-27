@@ -51,6 +51,14 @@
 
 在 Windows x64 上安装 Python 3.12，进入源码目录，使用 PowerShell 运行 `./package.ps1`，完成后运行 `python ship.py`。便携包、源码包和 SHA-256 校验文件会保存在 release/v1.3.1 目录。构建会检查视频和帧包脚本的修改时间，必要时重新生成 Mika-v12.dat 并复制为便携版的 Mika.dat。源码包不含演示视频与中间绿幕视频，可运行下方脚本重新生成。
 
+### 发布到 GitHub Releases
+
+1. 把版本号改到 `ship.py` 的输出目录、`controls.py` 的标题，以及 README、Portable.md、项目导航.md 里的版本说明。
+2. 运行 `python publish.py --build --notes "本次更新内容"`：先构建并打包，再提交推送、打标签 `v版本号`，上传 `Mika-Windows-x64.zip`、`Mika-Source.zip`、`SHA256SUMS.txt` 并正式发布。
+3. 已有发布文件时直接运行 `python publish.py` 即可补传或重传资产；加 `--draft` 只上传不发布，加 `--commit "说明"` 会自动提交当前改动。
+
+脚本从 git 凭据管理器或 `GITHUB_TOKEN` 环境变量读取 GitHub 令牌，无需安装 `gh`。
+
 | 操作 | 效果 |
 | --- | --- |
 | 左键单击 | 点头部触发摸头，点身体轮播抱星、连跳、挥手、打哈欠 |
